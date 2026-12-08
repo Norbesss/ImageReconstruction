@@ -1,4 +1,4 @@
-"""2. feladat: bináris képrekonstrukció DART-tal, FBP nélkül.
+﻿"""2. feladat: bináris képrekonstrukció DART-tal, FBP nélkül.
 
 Futtatás: python reconstruction_task2.py
 Függőségek: numpy, scipy, scikit-image, matplotlib.
@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent
 INPUT_FILE = BASE_DIR / "image.png"
 OUTPUT_DIR = BASE_DIR / "result_task2"
 IMAGE_SIZE = 256
-PROJECTION_COUNTS = (180, 160, 140, 120, 100, 80, 60, 40, 30, 20, 10, 5, 4, 3, 2)
+PROJECTION_COUNTS = (180, 160, 140, 120, 100, 80, 60, 40, 30, 20, 10, 5, 4, 3, 2, 1)
 INITIAL_SIRT_STEPS = 100
 DART_ITERATIONS = 40
 INNER_SIRT_STEPS = 15
@@ -179,16 +179,12 @@ def save_rme_results(errors: list[tuple[int, float]]) -> None:
     minimum = min(acceptable) if acceptable else None
     figure, axis = plt.subplots(figsize=(10, 6))
     axis.plot(*zip(*ordered), marker="o", label="Mért RME")
-    axis.axhline(GOOD_RME, color="tab:red", linestyle="--", label=f"Jó minőség: RME ≤ {GOOD_RME:.0%}")
-    if minimum is not None:
-        axis.axvline(minimum, color="tab:green", linestyle=":", label=f"Javasolt minimum: {minimum}")
     axis.set(title="DART: rekonstrukciós hiba a vetületszám függvényében",
-             xlabel="Vetületek száma (logaritmikus skála)", ylabel="RME", xscale="log")
+             xlabel="Vetületek száma", ylabel="RME", xscale="log")
     axis.set_xticks([n for n, _ in ordered], labels=[str(n) for n, _ in ordered])
     axis.minorticks_off()
     axis.tick_params(axis="x", labelrotation=45)
     axis.grid(alpha=0.3)
-    axis.legend()
     figure.tight_layout()
     figure.savefig(OUTPUT_DIR / "rme_plot.png", dpi=180)
     plt.close(figure)
@@ -251,3 +247,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
